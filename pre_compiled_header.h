@@ -20,6 +20,7 @@
 #pragma comment(lib, "dxguid.lib")  // ID2D1Effect 라이브러리
 #include <d2d1.h>                   // ID2D1HwndRenderTarget
 #include <d2d1_1.h>
+#include <d2d1helper.h>
 #include <d2d1_3.h>         // ID2D1Device7, ID2D1DeviceContext7
 #include <d2d1effects_2.h>  // d2dIEffect 헤더
 #include <d3d11.h>          // ID3D11Device, ID3D11DeviceContext

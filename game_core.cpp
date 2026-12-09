@@ -1,7 +1,7 @@
 #include "pre_compiled_header.h"
 #include <iostream>
-//#include "Timer.h"
-//#include "vampy_game.h"
+#include "Renderer.h"
+
 #include "game_core.h"
 
 using namespace std;
@@ -87,33 +87,44 @@ void GameCore::DeleteWnd() {
 void GameCore::InitGame() {
   timer_ = make_unique<GameTimer>();
   timer_->Reset();
+  D2DRenderer::Get().Initialize(hwnd_);
+
   game_ = make_unique<VampyGame>();
   
 
 }
 
 void GameCore::RunGame() {
-  MSG msg = {0};
+  MSG msg = {};
+
   while (msg.message != WM_QUIT) {
     if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) {
+      if (msg.message == WM_QUIT) break;
+
+      // 게임 입력 처리
       if (msg.message == WM_KEYDOWN) {
-        if (msg.wParam == VK_ESCAPE) {
-          // 끄기
-          DeleteWnd();
-        } else if (msg.wParam == VK_SPACE) {
-        } else {
-          // 이때만 일처리하면되는데.
-          TranslateMessage(&msg);  // 나머지는 프로시저가... 뭘한다는 거지?
-          DispatchMessage(&msg);
+        switch (msg.wParam) {
+          case VK_ESCAPE:
+            DeleteWnd();
+            break;
+
+          case VK_SPACE:
+            // 게임 판정 처리 (임시)
+            break;
         }
       }
+
+      // 윈도우 메시지 전달
+      TranslateMessage(&msg);
+      DispatchMessage(&msg);
     } else {
       timer_->Tick();
+
+      D2DRenderer::Get().RenderBegin();
       game_->loop();
+      D2DRenderer::Get().RenderEnd();
     }
   }
 }
 
-void GameCore::EndGame() { 
-    
-}
+void GameCore::EndGame() { D2DRenderer::Get().Uninitialize(); }
