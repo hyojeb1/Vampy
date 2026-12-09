@@ -1,20 +1,26 @@
 #include "pre_compiled_header.h"
-#include "vampy_game.h"
-
-using namespace std;
+#include "game_core.h"
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                     LPWSTR lpCmdLine, int nCmdShow) {
 
-    VampyGame vampy_game = VampyGame{};
+    GameCore game_core = GameCore{};
+    
+    HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    assert(SUCCEEDED(hr));
 
-    vampy_game.CreateWnd(L"VampyClass", L"Vampy", 1920, 1080);
+    hr = game_core.CreateWnd(L"VampyClass", L"Vampy", 1920, 1080);
+    assert(SUCCEEDED(hr));
 
-    vampy_game.InitGame();
+    game_core.InitGame();
 
-    vampy_game.RunGame();
+    game_core.RunGame();
 
-    vampy_game.DeleteWnd();
+    game_core.EndGame();
 
-  return 0;
+    game_core.DeleteWnd();
+
+    CoUninitialize(); 
+
+    return 0;
 }

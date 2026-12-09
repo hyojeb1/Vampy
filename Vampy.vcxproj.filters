@@ -21,7 +21,7 @@
     <ClCompile Include="pre_compiled_header.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="vampy_game.cpp">
+    <ClCompile Include="game_core.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="Timer.cpp">
@@ -30,18 +30,30 @@
     <ClCompile Include="Renderer.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="vampy_game.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="character.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pre_compiled_header.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="vampy_game.h">
+    <ClInclude Include="game_core.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="Timer.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="Renderer.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="vampy_game.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="character.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
