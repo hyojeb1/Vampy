@@ -33,7 +33,10 @@
     <ClCompile Include="vampy_game.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="character.cpp">
+    <ClCompile Include="SpriteAnimator.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>
@@ -53,10 +56,13 @@
     <ClInclude Include="vampy_game.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="character.h">
+    <ClInclude Include="json.hpp">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="json.hpp">
+    <ClInclude Include="SpriteAnimator.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>

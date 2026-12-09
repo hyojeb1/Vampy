@@ -2,15 +2,16 @@
 #include <iostream>
 #include <filesystem>
 #include <stdexcept>
+#include "json.hpp"
+#include <fstream>
 #include "Renderer.h"
 
 #include "game_core.h"
 
 using namespace std;
 using namespace Microsoft::WRL;
-
-       //std::array<ComPtr<ID2D1Bitmap1>, kCount> g_sprites;
-
+using json = nlohmann::json;
+   
 LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
   switch (msg)  // 기본적인 wnd event처리만 하게 함. msg->Input처리는 RUN에서
                 // 직접 이루어짐(확장성 땜에)
@@ -98,14 +99,39 @@ void GameCore::LoadAssets() {
   }
   const wstring exe_directory = std::filesystem::path(path).parent_path();
 
+  const wstring sprite_directory = exe_directory + L"\\Resources\\Sprites\\";
+  
 
-  D2DRenderer::Get().CreateBitmapFromFile((exe_directory + L"\\Resources\\Sprites\\PLACEHOLDER_result.png").c_str(),
-      g_sprites[kTest].ReleaseAndGetAddressOf());
+  for (size_t i = 0; i < kCount; i++) {
+    const wstring file_directory = sprite_directory + kSpriteNames[i];
+
+      D2DRenderer::Get().CreateBitmapFromFile(
+        (file_directory + L".png").c_str(),
+        g_sprites[i].bitmap.ReleaseAndGetAddressOf());
+
+
+
+      std::ifstream json_file(file_directory + L".json");
+
+      if (!json_file.is_open()) {
+        throw std::runtime_error("Failed to open JSON file");
+      }
+
+      json j = json::parse(json_file);
+      g_sprites[i].frame_width = j.at("frameWidth");
+      g_sprites[i].frame_height = j.at("frameHeight");
+      g_sprites[i].columns = j.at("columns");
+      g_sprites[i].frame_count = j.at("frameCount");
+      g_sprites[i].fps = j.at("fps");
+      g_sprites[i].loop = j.at("loop");
+
+  }
+
 }
 
 void GameCore::CleanAssets() { 
     for (size_t i = 0; i < kCount; i++) {
-    g_sprites[i].Reset();
+    g_sprites[i].bitmap.Reset();
     }
 }
 
@@ -156,6 +182,6 @@ void GameCore::RunGame() {
 
 void GameCore::EndGame() { 
     
-  D2DRenderer::Get().Uninitialize(); 
   CleanAssets();
+  D2DRenderer::Get().Uninitialize(); 
 }

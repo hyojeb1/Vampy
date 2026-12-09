@@ -19,22 +19,24 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="character.cpp" />
+    <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="pre_compiled_header.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="SpriteAnimator.cpp" />
     <ClCompile Include="Timer.cpp" />
     <ClCompile Include="game_core.cpp" />
     <ClCompile Include="vampy_game.cpp" />
     <ClCompile Include="window_main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="character.h" />
+    <ClInclude Include="GameObject.h" />
     <ClInclude Include="json.hpp" />
     <ClInclude Include="pre_compiled_header.h" />
     <ClInclude Include="Renderer.h" />
+    <ClInclude Include="SpriteAnimator.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="game_core.h" />
     <ClInclude Include="vampy_game.h" />
