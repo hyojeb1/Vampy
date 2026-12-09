@@ -16,3 +16,6 @@ Release/
 *.pch
 *.tlog
 *.ilk
+
+# 임시 에셋 (라이선스 없음 / AI 렌더링): 절대 커밋하지 않는다
+**/PLACEHOLDER_*
