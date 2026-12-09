@@ -1,10 +1,15 @@
 #include "pre_compiled_header.h"
 #include <iostream>
+#include <filesystem>
+#include <stdexcept>
 #include "Renderer.h"
 
 #include "game_core.h"
 
 using namespace std;
+using namespace Microsoft::WRL;
+
+       //std::array<ComPtr<ID2D1Bitmap1>, kCount> g_sprites;
 
 LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
   switch (msg)  // 기본적인 wnd event처리만 하게 함. msg->Input처리는 RUN에서
@@ -84,14 +89,36 @@ void GameCore::DeleteWnd() {
   }
 }
 
+void GameCore::LoadAssets() {
+
+  wchar_t path[MAX_PATH]{};
+  DWORD length = GetModuleFileNameW(nullptr, path, MAX_PATH);
+  if (length == 0 || length >= MAX_PATH) {
+    throw std::runtime_error("Failed to get executable directory");
+  }
+  const wstring exe_directory = std::filesystem::path(path).parent_path();
+
+
+  D2DRenderer::Get().CreateBitmapFromFile((exe_directory + L"\\Resources\\Sprites\\PLACEHOLDER_result.png").c_str(),
+      g_sprites[kTest].ReleaseAndGetAddressOf());
+}
+
+void GameCore::CleanAssets() { 
+    for (size_t i = 0; i < kCount; i++) {
+    g_sprites[i].Reset();
+    }
+}
+
 void GameCore::InitGame() {
   timer_ = make_unique<GameTimer>();
   timer_->Reset();
   D2DRenderer::Get().Initialize(hwnd_);
 
+  LoadAssets();
+
+
   game_ = make_unique<VampyGame>();
   
-
 }
 
 void GameCore::RunGame() {
@@ -127,4 +154,8 @@ void GameCore::RunGame() {
   }
 }
 
-void GameCore::EndGame() { D2DRenderer::Get().Uninitialize(); }
+void GameCore::EndGame() { 
+    
+  D2DRenderer::Get().Uninitialize(); 
+  CleanAssets();
+}

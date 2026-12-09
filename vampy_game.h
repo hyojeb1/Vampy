@@ -19,3 +19,8 @@ class VampyGame {
   VampyGame(VampyGame&&) = delete;
   VampyGame& operator=(VampyGame&&) = delete;
 };
+
+
+enum { kTest, kCount };
+
+extern std::array<Microsoft::WRL::ComPtr<ID2D1Bitmap1>, kCount> g_sprites;

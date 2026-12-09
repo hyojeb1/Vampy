@@ -17,13 +17,13 @@ class GameCore {
   void EndGame();    
   void DeleteWnd();
  
-
-
   void* Gethandle() const { return hwnd_; }
   const int& GetWidth() const { return width_; }
   const int& GetHeight() const { return height_; }
 
- 
+  void LoadAssets();
+  void CleanAssets();
+
  private:
   friend LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wparam,
                                     LPARAM lparam);
@@ -40,9 +40,12 @@ class GameCore {
   std::unique_ptr<VampyGame> game_ = nullptr;
 
 
-  // 이동 복사 대입 복사 대입 금!
+
+  // 이동 복사 대입 복사 대입 금지!
   GameCore(const GameCore&) = delete;
   GameCore& operator=(const GameCore&) = delete;
   GameCore(GameCore&&) = delete;
   GameCore& operator=(GameCore&&) = delete;
 };
+
+

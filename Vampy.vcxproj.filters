@@ -56,5 +56,16 @@
     <ClInclude Include="character.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="json.hpp">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sprites\PLACEHOLDER_result.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resources\Sprites\PLACEHOLDER_result.png">
+      <Filter>리소스 파일</Filter>
+    </Image>
   </ItemGroup>
 </Project>
